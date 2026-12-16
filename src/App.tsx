@@ -296,30 +296,31 @@ export default function App() {
       className="min-h-screen bg-[#0a0a0a] text-white tracking-[-0.02em]"
       style={{fontFamily: "'Inter', sans-serif"}}
     >
-      <nav className="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between p-4 sm:p-5">
+      <nav className="fixed top-0 left-0 right-0 z-[100] flex items-center justify-between gap-3 md:gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-6 p-4 sm:p-5">
         <a
           href="#hero"
           onClick={(e) => {
             e.preventDefault();
             scrollToSection('#hero', 'Courses');
           }}
-          className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white rounded-md"
+          className="lg:justify-self-start flex items-center gap-2 sm:gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white rounded-md"
         >
           <svg
             width="26"
             height="26"
             viewBox="0 0 256 256"
             fill="#ffffff"
+            className="w-6 h-6 sm:w-[26px] sm:h-[26px] shrink-0"
             aria-hidden="true"
           >
             <path d="M 256 256 L 128 256 L 0 128 L 128 128 Z M 256 128 L 128 128 L 0 0 L 128 0 Z" />
           </svg>
-          <span className="text-white text-2xl font-playfair italic">
+          <span className="text-white text-xl sm:text-2xl font-playfair italic">
             Alauddin Sir
           </span>
         </a>
 
-        <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 bg-white/20 backdrop-blur-md border border-white/30 rounded-full px-2 py-2 items-center gap-1">
+        <div className="hidden md:flex lg:justify-self-center bg-white/20 backdrop-blur-md border border-white/30 rounded-full px-1.5 lg:px-2 py-1.5 lg:py-2 items-center gap-0.5 lg:gap-1 shrink-0">
           {NAV_ITEMS.map((item) => {
             const isActive = activeNav === item.label;
             return (
@@ -330,7 +331,7 @@ export default function App() {
                   e.preventDefault();
                   scrollToSection(item.href, item.label);
                 }}
-                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                className={`px-3 lg:px-4 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                   isActive
                     ? 'text-white'
                     : 'text-white/80 hover:bg-white/20 hover:text-white'
@@ -345,7 +346,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => scrollToSection('#contact', 'Contact')}
-          className="hidden md:block bg-white text-gray-900 text-sm font-semibold px-6 py-2.5 rounded-full hover:bg-gray-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          className="hidden md:block lg:justify-self-end bg-white text-gray-900 text-xs lg:text-sm font-semibold px-4 lg:px-6 py-2 lg:py-2.5 rounded-full hover:bg-gray-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           Enroll Now
         </button>
@@ -355,7 +356,7 @@ export default function App() {
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileMenuOpen}
-          className="md:hidden flex items-center justify-center w-11 h-11 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white hover:bg-white/30 transition-colors cursor-pointer"
+          className="md:hidden flex items-center justify-center w-11 h-11 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white hover:bg-white/30 transition-colors shrink-0 cursor-pointer"
         >
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>

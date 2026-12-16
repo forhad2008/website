@@ -443,29 +443,32 @@ export default function App() {
           </h1>
         </div>
 
-        <div
-          className="hidden sm:block absolute bottom-14 left-10 md:left-14 max-w-[260px] z-50 hero-anim hero-fade"
-          style={{animationDelay: '0.7s'}}
-        >
-          <p className="text-sm text-white/80 leading-relaxed">
-            Clear grammar, confident spoken fluency, and disciplined academic writing mentorship—taught personally in Cumilla, Bangladesh.
-          </p>
-        </div>
-
-        <div
-          className="absolute bottom-10 sm:bottom-24 left-5 right-5 sm:left-auto sm:right-10 md:right-14 max-w-full sm:max-w-[260px] flex flex-col items-start gap-4 sm:gap-5 z-50 hero-anim hero-fade"
-          style={{animationDelay: '0.85s'}}
-        >
-          <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
-            Small-group batches for Spoken English, HSC &amp; University Admission, and IELTS in Cumilla. WhatsApp: {WHATSAPP_NUMBER_DISPLAY}.
-          </p>
-          <button
-            type="button"
-            onClick={() => scrollToSection('#courses', 'Courses')}
-            className="bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-medium px-7 py-3 rounded-full transition-all hover:scale-[1.03] active:scale-95 hover:shadow-lg hover:shadow-[#e8702a]/30 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        <div className="absolute bottom-10 sm:bottom-14 left-5 right-5 sm:left-10 sm:right-10 md:left-14 md:right-14 flex flex-col sm:flex-row sm:items-start justify-between gap-6 z-50">
+          <div
+            className="hidden sm:block max-w-[270px] hero-anim hero-fade"
+            style={{animationDelay: '0.7s'}}
           >
-            Start Learning
-          </button>
+            <p className="text-sm text-white/80 leading-relaxed">
+              Clear grammar, confident spoken fluency, and disciplined academic writing mentorship—taught personally in Cumilla, Bangladesh.
+            </p>
+          </div>
+
+          <div
+            className="w-full sm:max-w-[270px] flex flex-col items-start gap-4 sm:gap-5 hero-anim hero-fade"
+            style={{animationDelay: '0.85s'}}
+          >
+            <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+              Small-group batches for Spoken English, HSC &amp; University Admission, and IELTS in Cumilla. WhatsApp:{' '}
+              <span className="whitespace-nowrap">{WHATSAPP_NUMBER_DISPLAY}</span>.
+            </p>
+            <button
+              type="button"
+              onClick={() => scrollToSection('#courses', 'Courses')}
+              className="bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-medium px-7 py-3 rounded-full transition-all hover:scale-[1.03] active:scale-95 hover:shadow-lg hover:shadow-[#e8702a]/30 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Start Learning
+            </button>
+          </div>
         </div>
       </section>
 

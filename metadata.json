@@ -1,0 +1,6 @@
+{
+  "name": "Lithos",
+  "description": "Interactive geology exploration platform tracing stones, fossils, and deep time across layered strata.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

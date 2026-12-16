@@ -11,8 +11,12 @@ import {
   X,
 } from 'lucide-react';
 import {RevealLayer} from './components/RevealLayer';
-import heroBaseImg from './assets/images/hero_english_base_1797384065002.jpg';
-import heroRevealImg from './assets/images/hero_english_reveal_1797384065334.jpg';
+
+const BG_IMAGE_1 =
+  'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260609_195923_b0ba8ace-1d1d-4f2c-9a28-1ab84b330680.png&w=1280&q=85';
+
+const BG_IMAGE_2 =
+  'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260609_201152_bba90a12-bf12-459f-91f0-51f237dbaf3b.png&w=1280&q=85';
 
 const WHATSAPP_NUMBER_DISPLAY = '+880 1761-440629';
 const WHATSAPP_NUMBER_RAW = '8801761440629';
@@ -181,87 +185,26 @@ export default function App() {
 
   useEffect(() => {
     const preload = new Image();
-    preload.src = heroRevealImg;
+    preload.src = BG_IMAGE_2;
   }, []);
 
   useEffect(() => {
-    let lastInteractionTime = 0;
-    let isTouching = false;
-    let hasMouseInput = false;
-
-    const isTouchEnvironment = () =>
-      window.matchMedia('(pointer: coarse)').matches ||
-      window.matchMedia('(hover: none)').matches ||
-      window.innerWidth < 768;
-
-    const prefersReducedMotion = () =>
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
     const handleMouseMove = (e: MouseEvent) => {
-      hasMouseInput = true;
-      lastInteractionTime = performance.now();
       mouse.current.x = e.clientX;
       mouse.current.y = e.clientY;
     };
 
-    const handleTouchStart = (e: TouchEvent) => {
-      if (e.touches.length > 0) {
-        isTouching = true;
-        lastInteractionTime = performance.now();
-        mouse.current.x = e.touches[0].clientX;
-        mouse.current.y = e.touches[0].clientY;
-      }
-    };
-
     const handleTouchMove = (e: TouchEvent) => {
       if (e.touches.length > 0) {
-        isTouching = true;
-        lastInteractionTime = performance.now();
         mouse.current.x = e.touches[0].clientX;
         mouse.current.y = e.touches[0].clientY;
       }
-    };
-
-    const handleTouchEnd = () => {
-      isTouching = false;
-      lastInteractionTime = performance.now();
     };
 
     window.addEventListener('mousemove', handleMouseMove, {passive: true});
-    window.addEventListener('touchstart', handleTouchStart, {passive: true});
     window.addEventListener('touchmove', handleTouchMove, {passive: true});
-    window.addEventListener('touchend', handleTouchEnd, {passive: true});
-    window.addEventListener('touchcancel', handleTouchEnd, {passive: true});
 
-    const startTime = performance.now();
-
-    const tick = (now: number) => {
-      const mobileAmbient =
-        isTouchEnvironment() &&
-        !hasMouseInput &&
-        !isTouching &&
-        (lastInteractionTime === 0 || now - lastInteractionTime > 2400);
-
-      if (mobileAmbient) {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-
-        if (prefersReducedMotion()) {
-          mouse.current.x = w * 0.5;
-          mouse.current.y = h * 0.52;
-        } else {
-          const elapsed = (now - startTime) * 0.001;
-          mouse.current.x = w * 0.5 + Math.sin(elapsed * 0.7) * (w * 0.24);
-          mouse.current.y = h * 0.5 + Math.sin(elapsed * 1.15) * (h * 0.14);
-        }
-
-        if (smooth.current.x < -500 || smooth.current.y < -500) {
-          smooth.current.x = mouse.current.x;
-          smooth.current.y = mouse.current.y;
-          setCursorPos({x: smooth.current.x, y: smooth.current.y});
-        }
-      }
-
+    const tick = () => {
       const dx = mouse.current.x - smooth.current.x;
       const dy = mouse.current.y - smooth.current.y;
 
@@ -278,10 +221,7 @@ export default function App() {
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('touchstart', handleTouchStart);
       window.removeEventListener('touchmove', handleTouchMove);
-      window.removeEventListener('touchend', handleTouchEnd);
-      window.removeEventListener('touchcancel', handleTouchEnd);
       if (rafRef.current !== null) {
         window.cancelAnimationFrame(rafRef.current);
       }
@@ -379,7 +319,7 @@ export default function App() {
           </span>
         </a>
 
-        <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 bg-black/45 backdrop-blur-md border border-white/25 rounded-full px-2 py-2 items-center gap-1">
+        <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 bg-white/20 backdrop-blur-md border border-white/30 rounded-full px-2 py-2 items-center gap-1">
           {NAV_ITEMS.map((item) => {
             const isActive = activeNav === item.label;
             return (
@@ -392,8 +332,8 @@ export default function App() {
                 }}
                 className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                   isActive
-                    ? 'text-white bg-white/15'
-                    : 'text-white/80 hover:bg-white/15 hover:text-white'
+                    ? 'text-white'
+                    : 'text-white/80 hover:bg-white/20 hover:text-white'
                 }`}
               >
                 {item.label}
@@ -415,7 +355,7 @@ export default function App() {
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileMenuOpen}
-          className="md:hidden flex items-center justify-center w-11 h-11 rounded-full bg-black/50 backdrop-blur-md border border-white/25 text-white hover:bg-black/70 transition-colors cursor-pointer"
+          className="md:hidden flex items-center justify-center w-11 h-11 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white hover:bg-white/30 transition-colors cursor-pointer"
         >
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -475,23 +415,18 @@ export default function App() {
       >
         <div
           className="absolute inset-0 bg-center bg-cover bg-no-repeat z-10 hero-zoom"
-          style={{backgroundImage: `url("${heroBaseImg}")`}}
+          style={{backgroundImage: `url("${BG_IMAGE_1}")`}}
           aria-hidden="true"
         />
 
         <RevealLayer
-          image={heroRevealImg}
+          image={BG_IMAGE_2}
           cursorX={cursorPos.x}
           cursorY={cursorPos.y}
         />
 
-        <div
-          className="absolute inset-0 z-40 pointer-events-none bg-gradient-to-b from-black/60 via-black/30 to-black/80"
-          aria-hidden="true"
-        />
-
-        <div className="absolute top-[16%] sm:top-[14%] left-0 right-0 flex flex-col items-center text-center px-5 pointer-events-none z-50">
-          <h1 className="text-white leading-[0.95] drop-shadow-[0_2px_24px_rgba(0,0,0,0.65)]">
+        <div className="absolute top-[14%] left-0 right-0 flex flex-col items-center text-center px-5 pointer-events-none z-50">
+          <h1 className="text-white leading-[0.95]">
             <span
               className="block font-playfair italic font-normal text-5xl sm:text-7xl md:text-8xl hero-anim hero-reveal"
               style={{letterSpacing: '-0.05em', animationDelay: '0.25s'}}
@@ -508,45 +443,28 @@ export default function App() {
         </div>
 
         <div
-          className="hidden sm:block absolute bottom-14 left-10 md:left-14 max-w-[280px] z-50 hero-anim hero-fade"
+          className="hidden sm:block absolute bottom-14 left-10 md:left-14 max-w-[260px] z-50 hero-anim hero-fade"
           style={{animationDelay: '0.7s'}}
         >
-          <p className="text-sm text-white/85 leading-relaxed">
+          <p className="text-sm text-white/80 leading-relaxed">
             Clear grammar, confident spoken fluency, and disciplined academic writing mentorship—taught personally in Cumilla, Bangladesh.
-          </p>
-          <p className="mt-3 text-xs text-white/70 flex items-center gap-1.5">
-            <MapPin className="w-3.5 h-3.5 text-[#e8702a]" aria-hidden="true" />
-            <span>Cumilla, Bangladesh</span>
           </p>
         </div>
 
         <div
-          className="absolute bottom-8 sm:bottom-14 left-5 right-5 sm:left-auto sm:right-10 md:right-14 max-w-full sm:max-w-[290px] flex flex-col items-start gap-4 z-50 hero-anim hero-fade"
+          className="absolute bottom-10 sm:bottom-24 left-5 right-5 sm:left-auto sm:right-10 md:right-14 max-w-full sm:max-w-[260px] flex flex-col items-start gap-4 sm:gap-5 z-50 hero-anim hero-fade"
           style={{animationDelay: '0.85s'}}
         >
-          <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
-            Small-group batches for Spoken English, HSC &amp; University Admission, and IELTS with weekly written feedback.
+          <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+            Small-group batches for Spoken English, HSC &amp; University Admission, and IELTS in Cumilla. WhatsApp: {WHATSAPP_NUMBER_DISPLAY}.
           </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => scrollToSection('#courses', 'Courses')}
-              className="bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-medium px-7 py-3 rounded-full transition-all hover:scale-[1.03] active:scale-95 hover:shadow-lg hover:shadow-[#e8702a]/30 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              Explore Courses
-            </button>
-            <a
-              href={buildWhatsAppUrl(
-                'Assalamu Alaikum Alauddin Sir, I would like to enroll in your English course in Cumilla.',
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm text-white/90 hover:text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors whitespace-nowrap shrink-0 py-2"
-            >
-              <MessageCircle className="w-4 h-4 text-[#e8702a]" aria-hidden="true" />
-              <span>{WHATSAPP_NUMBER_DISPLAY}</span>
-            </a>
-          </div>
+          <button
+            type="button"
+            onClick={() => scrollToSection('#courses', 'Courses')}
+            className="bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-medium px-7 py-3 rounded-full transition-all hover:scale-[1.03] active:scale-95 hover:shadow-lg hover:shadow-[#e8702a]/30 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            Start Learning
+          </button>
         </div>
       </section>
 

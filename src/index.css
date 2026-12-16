@@ -5,10 +5,7 @@
   font-family: 'Inter', sans-serif;
 }
 
-html,
-body {
-  overflow-x: hidden;
-  background-color: #000000;
+html {
   scroll-behavior: smooth;
 }
 
@@ -19,12 +16,12 @@ body {
 @keyframes heroReveal {
   0% {
     opacity: 0;
-    transform: translate3d(0, 28px, 0);
+    transform: translateY(28px);
     filter: blur(12px);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translateY(0);
     filter: blur(0);
   }
 }
@@ -32,20 +29,20 @@ body {
 @keyframes heroFadeUp {
   0% {
     opacity: 0;
-    transform: translate3d(0, 20px, 0);
+    transform: translateY(20px);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translateY(0);
   }
 }
 
 @keyframes heroZoom {
   0% {
-    transform: scale3d(1.12, 1.12, 1);
+    transform: scale(1.12);
   }
   100% {
-    transform: scale3d(1, 1, 1);
+    transform: scale(1);
   }
 }
 
@@ -53,27 +50,20 @@ body {
   opacity: 0;
   animation-fill-mode: forwards;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
 }
 
 .hero-reveal {
   animation-name: heroReveal;
   animation-duration: 1.1s;
-  will-change: transform, opacity, filter;
 }
 
 .hero-fade {
   animation-name: heroFadeUp;
   animation-duration: 1s;
-  will-change: transform, opacity;
 }
 
 .hero-zoom {
   animation: heroZoom 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  will-change: transform;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -81,8 +71,5 @@ body {
   .hero-zoom {
     animation: none;
     opacity: 1;
-    transform: none;
-    filter: none;
-    will-change: auto;
   }
 }

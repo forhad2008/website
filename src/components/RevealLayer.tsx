@@ -20,21 +20,16 @@ export function RevealLayer({image, cursorX, cursorY}: RevealLayerProps) {
     const syncSize = () => {
       const width = window.innerWidth;
       const height = window.innerHeight;
-      setViewport((prev) =>
-        prev.width === width && prev.height === height ? prev : {width, height},
-      );
+      if (canvasRef.current) {
+        canvasRef.current.width = width;
+        canvasRef.current.height = height;
+      }
+      setViewport({width, height});
     };
 
     syncSize();
     window.addEventListener('resize', syncSize);
-    window.addEventListener('orientationchange', syncSize);
-    window.visualViewport?.addEventListener('resize', syncSize);
-
-    return () => {
-      window.removeEventListener('resize', syncSize);
-      window.removeEventListener('orientationchange', syncSize);
-      window.visualViewport?.removeEventListener('resize', syncSize);
-    };
+    return () => window.removeEventListener('resize', syncSize);
   }, []);
 
   useLayoutEffect(() => {
@@ -42,13 +37,9 @@ export function RevealLayer({image, cursorX, cursorY}: RevealLayerProps) {
     const revealEl = revealRef.current;
     if (!canvas || !revealEl) return;
 
-    const scale = viewport.width < 768 ? 0.5 : 0.75;
-    const targetWidth = Math.max(1, Math.round(viewport.width * scale));
-    const targetHeight = Math.max(1, Math.round(viewport.height * scale));
-
-    if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
-      canvas.width = targetWidth;
-      canvas.height = targetHeight;
+    if (canvas.width !== viewport.width || canvas.height !== viewport.height) {
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
     }
 
     const ctx = canvas.getContext('2d');
@@ -56,16 +47,14 @@ export function RevealLayer({image, cursorX, cursorY}: RevealLayerProps) {
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    const responsiveRadius =
-      viewport.width < 640
-        ? Math.max(140, Math.round(viewport.width * 0.38))
-        : SPOTLIGHT_R;
-
-    const sx = cursorX * scale;
-    const sy = cursorY * scale;
-    const sr = responsiveRadius * scale;
-
-    const gradient = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr);
+    const gradient = ctx.createRadialGradient(
+      cursorX,
+      cursorY,
+      0,
+      cursorX,
+      cursorY,
+      SPOTLIGHT_R,
+    );
     gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
     gradient.addColorStop(0.4, 'rgba(255, 255, 255, 1)');
     gradient.addColorStop(0.6, 'rgba(255, 255, 255, 0.75)');
@@ -74,7 +63,7 @@ export function RevealLayer({image, cursorX, cursorY}: RevealLayerProps) {
     gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
 
     ctx.beginPath();
-    ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+    ctx.arc(cursorX, cursorY, SPOTLIGHT_R, 0, Math.PI * 2);
     ctx.fillStyle = gradient;
     ctx.fill();
 
